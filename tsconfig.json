@@ -1,0 +1,63 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "noImplicitAny": false,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "tmp/panel-auth-test-s9SLAd/.next/types/**/*.ts",
+    "tmp/panel-auth-test-s9SLAd/.next/dev/types/**/*.ts",
+    "tmp/panel-deploy-test-oCItc2/.next/types/**/*.ts",
+    "tmp/panel-deploy-test-oCItc2/.next/dev/types/**/*.ts",
+    "tmp/panel-auth-test-E3tz5t/.next/types/**/*.ts",
+    "tmp/panel-auth-test-E3tz5t/.next/dev/types/**/*.ts",
+    "tmp/panel-deploy-test-rni7gH/.next/types/**/*.ts",
+    "tmp/panel-deploy-test-rni7gH/.next/dev/types/**/*.ts",
+    "tmp/panel-auth-test-wmhyq4/.next/types/**/*.ts",
+    "tmp/panel-auth-test-wmhyq4/.next/dev/types/**/*.ts",
+    "tmp/panel-auth-test-jfYNyH/.next/types/**/*.ts",
+    "tmp/panel-auth-test-jfYNyH/.next/dev/types/**/*.ts",
+    "tmp/panel-deploy-test-fC9xgC/.next/types/**/*.ts",
+    "tmp/panel-deploy-test-fC9xgC/.next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "skills",
+    "tool-results",
+    "release",
+    "download",
+    "upload",
+    "tmp"
+  ]
+}
