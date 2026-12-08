@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Panel accounts. The first account (created through the one-time initial
+/// setup flow) is always an ADMIN. Passwords are stored as PBKDF2-SHA256
+/// hashes (src/lib/passwords.ts) - never in plaintext.
+model User {
+  id           String    @id @default(cuid())
+  /// normalized (lowercase) username, unique
+  username     String    @unique
+  /// pbkdf2-sha256$<iterations>$<salt-b64url>$<hash-b64url>
+  passwordHash String
+  /// ADMIN | USER
+  role         String    @default("USER")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  lastLoginAt  DateTime?
+
+  sessions Session[]
+  jobs     Job[]
+}
+
+/// Server-side sessions. `id` is the SHA-256 hex of the opaque cookie token,
+/// so a database leak does not expose usable session tokens. Deleting a row
+/// immediately invalidates that session (logout, password change, user delete).
+model Session {
+  id        String   @id // sha256(token) hex - never the raw token
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Persistent job registry shared by all background features
+/// (file downloads, archives, video jobs, music exports).
+/// Records survive server restarts so the UI can show what happened
+/// and the TTL sweeper can clean expired artifacts.
+/// `userId` is the owning account. Rows from pre-account installs (upgrade
+/// from the fixed PANEL_PASSWORD era) have userId = null and are visible to
+/// administrators only.
+model Job {
+  id         String    @id @default(cuid())
+  /// download | archive | video-probe | video-download | music-export
+  type       String
+  /// pending | running | ready | error | canceled | expired
+  status     String
+  progress   Int       @default(0) // 0..100
+  stage      String? // human readable current stage
+  url        String? // source URL the user submitted
+  label      String? // short human label (file name / playlist name / page title)
+  fileName   String? // download artifact file name (for the download link)
+  filePath   String? // absolute path of artifact on disk (server only, never sent to client)
+  sizeBytes  BigInt    @default(0)
+  totalBytes BigInt?
+  error      String?
+  /// type-specific request parameters (JSON string)
+  payload    String    @default("{}")
+  /// type-specific result: report, metadata, formats, ... (JSON string)
+  result     String    @default("{}")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  /// when the artifact expires and must be deleted from disk
+  expiresAt  DateTime?
+  /// owning account (null = legacy row from before the account system)
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
