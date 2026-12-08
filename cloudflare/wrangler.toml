@@ -1,0 +1,43 @@
+# Wrangler configuration for the Utility Panel Cloudflare edition.
+#
+# Local development:
+#   npx wrangler dev cloudflare/worker.js --r2-panel PANEL_R2 --kv PANEL_KV
+#
+# Prefer automated deployment (creates bucket + KV + bindings + secrets):
+#   node scripts/deploy-cloudflare.mjs
+#
+# Manual deployment with wrangler (you must create the R2 bucket and KV
+# namespace yourself, then fill in the KV id below):
+#   npx wrangler deploy
+#
+# Authentication needs NO secrets - accounts live in the PANEL_KV namespace
+# (username/password, one-time setup at /api/auth/setup). Optional secrets:
+#   npx wrangler secret put SPOTIFY_CLIENT_ID
+#   npx wrangler secret put SPOTIFY_CLIENT_SECRET
+#   npx wrangler secret put SOUNDCLOUD_CLIENT_ID
+
+name = "utility-panel"
+main = "cloudflare/worker.js"
+compatibility_date = "2025-09-01"
+
+[observability]
+enabled = true
+
+# Fill in your real resource IDs, or let scripts/deploy-cloudflare.mjs create
+# and bind them automatically via the API.
+[[r2_buckets]]
+binding = "PANEL_R2"
+bucket_name = "utility-panel-storage"
+
+[[kv_namespaces]]
+binding = "PANEL_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[triggers]
+# expired-artifact cleanup (R2 + KV)
+crons = ["*/10 * * * *"]
+
+[vars]
+MAX_DOWNLOAD_BYTES = "1073741824"
+DL_TTL_MINUTES = "60"
+MUSIC_TTL_MINUTES = "60"
