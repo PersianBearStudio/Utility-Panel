@@ -1,0 +1,41 @@
+# systemd unit for the Utility Panel (Full edition, standalone build).
+#
+# Install (or let scripts/server-install.sh do it for you):
+#   sudo cp scripts/utility-panel.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now utility-panel
+#
+# The unit expects:
+#   - the project at /srv/utility-panel (edit WorkingDirectory if elsewhere)
+#   - `npm run build` to have produced .next/standalone (server.js)
+#   - the database + artifacts INSIDE the project dir (db/, data/) - put them on
+#     a real volume via bind mounts if you need more space
+#   - .env next to the project (chmod 600, owned by the service user)
+
+[Unit]
+Description=Utility Panel (self-hosted cloud utilities)
+After=network.target
+
+[Service]
+Type=simple
+# Dedicated service user; create with:
+#   sudo useradd --system --home /srv/utility-panel --shell /usr/sbin/nologin utility-panel
+User=utility-panel
+Group=utility-panel
+WorkingDirectory=/srv/utility-panel
+EnvironmentFile=/srv/utility-panel/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# node runs the standalone server produced by `npm run build`
+ExecStart=/usr/bin/node .next/standalone/server.js
+Restart=on-failure
+RestartSec=3
+# hardening (all optional but recommended)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/utility-panel
+
+[Install]
+WantedBy=multi-user.target
