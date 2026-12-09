@@ -1,9 +1,8 @@
 # Changelog
 
 All notable changes to Utility Panel. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
-does not yet use semantic versioning tags (a LICENSE decision is pending
-before the first public tag).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project is
+released under the GPL-3.0 license (see [LICENSE](LICENSE)).
 
 ## [1.2.0] — 2026-12-08
 
