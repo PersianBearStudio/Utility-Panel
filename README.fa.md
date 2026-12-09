@@ -88,7 +88,7 @@
 پیش‌نیاز: Node.js 20 یا بالاتر، حدود ۱ گیگابایت فضای خالی.
 
 ```bash
-git clone <your-fork-url> utility-panel && cd utility-panel
+git clone https://github.com/PersianBearStudio/Utility-Panel.git utility-panel && cd utility-panel
 cp .env.example .env            # مقادیر پیش‌فرض برای شروع کافی است
 npm install
 npm run db:push                 # ساخت اسکیمای SQLite
@@ -142,7 +142,7 @@ node scripts/feature-e2e.mjs         # ۳۶ بررسی امکان‌به‌ام�
 npm run test:smoke               # ۲۸ بررسی smoke روی پنل زنده
 ```
 
-اینکه چه چیزی چگونه تست می‌شود (و چه چیز عامدانه ماک است) در
+اینگه چه چیزی چگونه تست می‌شود (و چه چیز عامدانه ماک است) در
 [docs/TESTING.md](docs/TESTING.md) مستند شده است.
 
 ## محدودیت‌های شناخته‌شده
@@ -167,8 +167,8 @@ npm run test:smoke               # ۲۸ بررسی smoke روی پنل زنده
 
 ## مجوز
 
-هنوز تصمیم‌گیری نشده — پس از انتخاب نگهدارنده، فایل LICENSE اضافه می‌شود
-(نسخه 1.2.0). تمام اسناد شخص ثالث (فونت Vazirmatn، استفاده از yt-dlp،
+این پروژه تحت مجوز [GNU General Public License نسخه ۳.۰](LICENSE) منتشر
+می‌شود. تمام اسناد شخص ثالث (فونت Vazirmatn، استفاده از yt-dlp،
 APIهای عمومی اسپاتیفای/ساندکلاد) در [docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md)
 فهرست شده‌اند.
 
