@@ -90,7 +90,7 @@ Full details, runtime limits and external-dependency table:
 Requirements: Node.js 20+, ~1 GB free disk.
 
 ```bash
-git clone <your-fork-url> utility-panel && cd utility-panel
+git clone https://github.com/PersianBearStudio/Utility-Panel.git utility-panel && cd utility-panel
 cp .env.example .env            # defaults are fine to start
 npm install
 npm run db:push                 # create the SQLite schema
@@ -177,10 +177,9 @@ tests pin both). Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 
-Not yet decided — a LICENSE file will be added after the maintainer picks one
-(release v1.2.0). All third-party attributions (Vazirmatn font, yt-dlp usage,
-Spotify/SoundCloud public APIs) are listed in
-[docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md).
+Released under the [GNU General Public License v3.0](LICENSE). All third-party
+attributions (Vazirmatn font, yt-dlp usage, Spotify/SoundCloud public APIs)
+are listed in [docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md).
 
 ## Documentation
 
