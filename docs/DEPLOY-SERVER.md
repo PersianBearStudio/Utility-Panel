@@ -40,7 +40,7 @@ missing instead of failing.
 ### 1. Get the code onto the server
 
 ```bash
-git clone <your-fork-url> utility-panel
+git clone https://github.com/PersianBearStudio/Utility-Panel.git utility-panel
 cd utility-panel
 ```
 
